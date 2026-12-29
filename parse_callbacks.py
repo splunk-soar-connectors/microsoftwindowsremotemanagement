@@ -223,17 +223,13 @@ def parse_rule(action_result, rule_lines):
 
 def filtered_rule(action_result, rule, filter_port=None, filter_ip=None, **kwargs):
     if filter_port:
-        if rule.get("remote_port") == filter_port:
-            pass
-        elif rule.get("local_port") == filter_port:
+        if rule.get("remote_port") == filter_port or rule.get("local_port") == filter_port:
             pass
         else:
             return False
 
     if filter_ip:
-        if rule.get("remote_ip") == filter_ip:
-            pass
-        elif rule.get("local_ip") == filter_ip:
+        if rule.get("remote_ip") == filter_ip or rule.get("local_ip") == filter_ip:
             pass
         else:
             return False
