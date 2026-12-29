@@ -3358,11 +3358,13 @@
         "wheel": [
             {
                 "module": "cffi",
-                "input_file": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
             },
             {
                 "module": "cryptography",
-                "input_file": "wheels/py3/cryptography-50.0.2-cp311-abi3-manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py3/cryptography-50.0.2-cp311-abi3-manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py3/cryptography-50.0.2-cp311-abi3-manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "pycparser",
@@ -3370,7 +3372,8 @@
             },
             {
                 "module": "pykerberos",
-                "input_file": "wheels/py313/pykerberos-1.2.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py313/pykerberos-1.2.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py313/pykerberos-1.2.4-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "pyspnego",
