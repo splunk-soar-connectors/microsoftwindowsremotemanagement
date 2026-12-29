@@ -40,7 +40,11 @@ def basic(action_result, response):
 
     action_result.add_data(data)
     if response.status_code:
-        std_err = response.std_err.decode("utf-8", errors="replace") if isinstance(response.std_err, bytes) else response.std_err
+        std_err = (
+            response.std_err.decode("utf-8", errors="replace")
+            if isinstance(response.std_err, bytes)
+            else response.std_err
+        )
         return action_result.set_status(
             phantom.APP_ERROR,
             f"Command failed with exit code {response.status_code}: {clean_str(std_err)}",
@@ -50,7 +54,9 @@ def basic(action_result, response):
 
 def check_exit(action_result, response):
     if response.std_err:
-        return action_result.set_status(phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}"
+        )
     data = {}
     data["status_code"] = response.status_code
     data["std_out"] = response.std_out
@@ -66,32 +72,43 @@ def check_exit_no_data(action_result, response):
                 response.std_err = response.std_err.decode("UTF-8")
             except:
                 pass
-        return action_result.set_status(phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}"
+        )
     return phantom.APP_SUCCESS
 
 
 def check_exit_no_data2(action_result, response):
     if response.std_err:
-        return action_result.set_status(phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}"
+        )
     return phantom.APP_SUCCESS
 
 
 def check_exit_no_data_stdout(action_result, response):
     # Same as above, but for when the error message appears in std_out instead of std_err
     if response.status_code:
-        return action_result.set_status(phantom.APP_ERROR, f"Error running command: {clean_str(response.std_out)}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error running command: {clean_str(response.std_out)}"
+        )
     return phantom.APP_SUCCESS
 
 
 def ensure_no_errors(action_result, response):
     if response.status_code and response.std_err:
-        return action_result.set_status(phantom.APP_ERROR, f"Error running command: {response.std_out}{response.std_err}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error running command: {response.std_out}{response.std_err}"
+        )
     return phantom.APP_SUCCESS
 
 
 def list_processes(action_result, response):
     if response.status_code != 0:
-        return action_result.set_status(phantom.APP_ERROR, f"Error: Returned non-zero status code. stderr: {clean_str(response.std_err)}")
+        return action_result.set_status(
+            phantom.APP_ERROR,
+            f"Error: Returned non-zero status code. stderr: {clean_str(response.std_err)}",
+        )
 
     output = response.std_out
     processes = json.loads(output)
@@ -131,13 +148,18 @@ def list_processes(action_result, response):
 
 def terminate_process(action_result, response):
     if response.std_err:
-        return action_result.set_status(phantom.APP_ERROR, f"Error terminating process: {clean_str(response.std_err)}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error terminating process: {clean_str(response.std_err)}"
+        )
     return phantom.APP_SUCCESS
 
 
 def list_connections(action_result, response):
     if response.status_code != 0:
-        return action_result.set_status(phantom.APP_ERROR, f"Error: Returned non-zero status code. stderr: {clean_str(response.std_err)}")
+        return action_result.set_status(
+            phantom.APP_ERROR,
+            f"Error: Returned non-zero status code. stderr: {clean_str(response.std_err)}",
+        )
 
     lines = response.std_out.splitlines()
     for line in lines[4:]:
@@ -178,7 +200,12 @@ def list_connections(action_result, response):
 
 
 def parse_rule(action_result, rule_lines):
-    name_map = {"localip": "local_ip", "remoteip": "remote_ip", "localport": "local_port", "remoteport": "remote_port"}
+    name_map = {
+        "localip": "local_ip",
+        "remoteip": "remote_ip",
+        "localport": "local_port",
+        "remoteport": "remote_port",
+    }
     rule = {}
     for line in rule_lines:
         columns = line.split(":", 1)
@@ -253,7 +280,9 @@ def list_firewall_rules(action_result, response, **kwargs):
     summary["num_rules"] = size
 
     if size == 0:
-        return action_result.set_status(phantom.APP_SUCCESS, "No firewall rule found for given parameters")
+        return action_result.set_status(
+            phantom.APP_SUCCESS, "No firewall rule found for given parameters"
+        )
     return action_result.set_status(phantom.APP_SUCCESS, "Successfully retrieved firewall rules")
 
 
@@ -269,7 +298,9 @@ def create_firewall_rule(action_result, response):
 
 def delete_firewall_rule(action_result, response):
     if response.status_code:
-        return action_result.set_status(phantom.APP_ERROR, f"Error running command: {clean_str(response.std_out)}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error running command: {clean_str(response.std_out)}"
+        )
 
     # action_result.add_data({'message': response.std_out})
     summary = action_result.update_summary({})
@@ -357,14 +388,21 @@ def _parse_rule(rule):
 
 def list_applocker_policies(action_result, response):
     if response.status_code:
-        return action_result.set_status(phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}"
+        )
     xml_response = response.std_out
     if len(xml_response) > 20 * 1024 * 1024:
-        return action_result.set_status(phantom.APP_ERROR, "AppLocker XML response exceeds the 20 MiB safety limit")
+        return action_result.set_status(
+            phantom.APP_ERROR, "AppLocker XML response exceeds the 20 MiB safety limit"
+        )
     if isinstance(xml_response, bytes):
         xml_response = xml_response.decode("utf-8", errors="replace")
     if "<!DOCTYPE" in xml_response.upper():
-        return action_result.set_status(phantom.APP_ERROR, "AppLocker XML response contains a prohibited document type declaration")
+        return action_result.set_status(
+            phantom.APP_ERROR,
+            "AppLocker XML response contains a prohibited document type declaration",
+        )
 
     try:
         # Get rid of all the linebreaks to prevent errors during reading
@@ -406,12 +444,16 @@ def decodeb64_add_to_vault(action_result, response, container_id, file_name):
     if response.status_code:
         if isinstance(response.std_err, bytes):
             response.std_err = response.std_err.decode("UTF-8")
-        return action_result.set_status(phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}")
+        return action_result.set_status(
+            phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}"
+        )
 
     b64string = response.std_out
 
     try:
-        resp = Vault.create_attachment(base64.b64decode(b64string), container_id, file_name=file_name)
+        resp = Vault.create_attachment(
+            base64.b64decode(b64string), container_id, file_name=file_name
+        )
     except Exception as e:
         return action_result.set_status(phantom.APP_ERROR, "Error adding file to vault", e)
 
