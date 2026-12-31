@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 3.1.1 <br>
 Product Vendor: Microsoft <br>
 Product Name: Windows Remote Management <br>
-Minimum Product Version: 6.3.0
+Minimum Product Version: 7.0.0
 
 This app integrates with the Windows Remote Management service to execute various actions
 
