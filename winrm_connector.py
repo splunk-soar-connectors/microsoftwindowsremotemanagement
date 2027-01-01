@@ -1,4 +1,4 @@
-# File: winrm_connector.py
+# This source file is winrm_connector.py.
 #
 # Copyright (c) 2018-2026 Splunk Inc.
 #
@@ -1433,7 +1433,7 @@ if __name__ == "__main__":
         try:
             print("Accessing the Login page")
             login_url = BaseConnector._get_phantom_base_url() + "login"
-            # nosemgrep: python.requests.best-practice.use-timeout.use-timeout
+            # nosemgrep: python.requests.best-practice.use-timeout.use-timeout  # noqa: ERA001
             r = requests.get(login_url, verify=verify)
             csrftoken = r.cookies["csrftoken"]
 

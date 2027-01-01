@@ -1,4 +1,4 @@
-# File: parse_callbacks.py
+# This source file is parse_callbacks.py.
 #
 # Copyright (c) 2018-2026 Splunk Inc.
 #
@@ -298,7 +298,6 @@ def delete_firewall_rule(action_result, response):
             phantom.APP_ERROR, f"Error running command: {clean_str(response.std_out)}"
         )
 
-    # action_result.add_data({'message': response.std_out})
     summary = action_result.update_summary({})
     try:
         summary["rules_deleted"] = int(response.std_out.split()[1])
