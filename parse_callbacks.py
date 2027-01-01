@@ -70,7 +70,7 @@ def check_exit_no_data(action_result, response):
         if isinstance(response.std_err, bytes):
             try:
                 response.std_err = response.std_err.decode("UTF-8")
-            except:
+            except BaseException:
                 pass
         return action_result.set_status(
             phantom.APP_ERROR, f"Error running command: {clean_str(response.std_err)}"
@@ -185,7 +185,7 @@ def list_connections(action_result, response):
             connection["foreign_address_port"] = foreign_address[1]
             connection["state"] = columns[3]
             connection["pid"] = int(columns[4])
-        except:
+        except BaseException:
             continue
         action_result.add_data(connection)
 
@@ -286,7 +286,7 @@ def create_firewall_rule(action_result, response):
     if response.status_code:
         try:
             message = response.std_out.splitlines()[1]
-        except:
+        except BaseException:
             message = response.std_out
         return action_result.set_status(phantom.APP_ERROR, f"Error running command: {message}")
     return phantom.APP_SUCCESS
@@ -302,7 +302,7 @@ def delete_firewall_rule(action_result, response):
     summary = action_result.update_summary({})
     try:
         summary["rules_deleted"] = int(response.std_out.split()[1])
-    except:
+    except BaseException:
         pass
     return phantom.APP_SUCCESS
 

@@ -66,7 +66,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
         try:
             if input_str and (self._python_version == 2 or always_encode):
                 input_str = UnicodeDammit(input_str).unicode_markup.encode("utf-8")
-        except:
+        except BaseException:
             self.debug_print(
                 "Error occurred while handling python 2to3 compatibility for the input string"
             )
@@ -90,7 +90,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
                 elif len(e.args) == 1:
                     error_code = consts.WINRM_ERROR_CODE_MESSAGE
                     error_message = e.args[0]
-        except:
+        except BaseException:
             error_code = consts.WINRM_ERROR_CODE_MESSAGE
             error_message = consts.WINRM_ERROR_MESSAGE_UNAVAILABLE
 
@@ -98,7 +98,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
             error_message = self._handle_py_ver_compat_for_input_str(error_message)
         except TypeError:
             error_message = consts.WINRM_TYPE_ERROR_MESSAGE
-        except:
+        except BaseException:
             error_message = consts.WINRM_ERROR_MESSAGE_UNAVAILABLE
 
         try:
@@ -106,7 +106,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
                 error_text = f"Error Message: {error_message}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_message}"
-        except:
+        except BaseException:
             self.debug_print(consts.WINRM_PARSE_ERROR_MESSAGE)
             error_text = consts.WINRM_PARSE_ERROR_MESSAGE
 
@@ -121,7 +121,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
                     ), None
 
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return action_result.set_status(
                     phantom.APP_ERROR, consts.WINRM_ERROR_INVALID_INT.format(msg="", param=key)
                 ), None
@@ -147,7 +147,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
             return True
         try:
             ipaddress.ip_network(str(param))
-        except:
+        except BaseException:
             return False
         return True
 
@@ -162,7 +162,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
                     phantom.APP_ERROR, consts.WINRM_ERROR_INVALID_VAULT_ID
                 ), None
             file_path = next(iter(file_info)).get("path")
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR, consts.WINRM_ERROR_INVALID_VAULT_ID
             ), None
@@ -190,7 +190,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
                     phantom.APP_ERROR, consts.WINRM_ERROR_INVALID_VAULT_ID
                 ), None
             file_path = next(iter(file_info)).get("path")
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR, consts.WINRM_ERROR_INVALID_VAULT_ID
             ), None
@@ -408,7 +408,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
                     )
                 try:
                     resp = winrm.Response(self._protocol.get_command_output(shell_id, command_id))
-                except:
+                except BaseException:
                     return action_result.set_status(
                         phantom.APP_ERROR,
                         "Failed to get command output from 'command_id' and 'shell_id'",
@@ -480,7 +480,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
                     )
                 try:
                     resp = winrm.Response(self._protocol.get_command_output(shell_id, command_id))
-                except:
+                except BaseException:
                     return action_result.set_status(
                         phantom.APP_ERROR,
                         "Failed to get script output from 'command_id' and 'shell_id'",
@@ -865,7 +865,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
             for line in std_out.splitlines():
                 if line.strip().lower().endswith("system"):
                     volume = int(line.split()[1])
-        except:
+        except BaseException:
             return RetVal(
                 action_result.set_status(phantom.APP_ERROR, "Error parsing diskpart output")
             )
@@ -1128,7 +1128,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
                     phantom.APP_ERROR, consts.WINRM_ERROR_INVALID_VAULT_ID
                 )
             path = next(iter(file_info)).get("path")
-        except:
+        except BaseException:
             return action_result.set_status(phantom.APP_ERROR, consts.WINRM_ERROR_INVALID_VAULT_ID)
 
         destination = self._handle_py_ver_compat_for_input_str(param["destination"])
@@ -1387,7 +1387,7 @@ class WindowsRemoteManagementConnector(BaseConnector):
         # Fetching the Python major version
         try:
             self._python_version = int(sys.version_info[0])
-        except:
+        except BaseException:
             return self.set_status(
                 phantom.APP_ERROR,
                 "Error occurred while fetching the Phantom server's Python major version",
